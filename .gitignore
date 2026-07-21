@@ -1,0 +1,21 @@
+# ============================================
+# Projeto Raiz - Sistema ERP SaaS
+# ============================================
+
+# Java / Maven
+backend/target/
+backend/*.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+
