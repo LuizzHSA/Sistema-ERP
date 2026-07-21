@@ -1,0 +1,35 @@
+# Configuração de Teste - Sobrescreve application.yml
+# O MySQL é gerenciado pelo Testcontainers dinamicamente
+
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  # Redis desabilitado nos testes (mock)
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+  # RabbitMQ desabilitado nos testes (mock)
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+logging:
+  level:
+    com.erp: DEBUG
+    org.testcontainers: INFO
+    org.flywaydb: DEBUG

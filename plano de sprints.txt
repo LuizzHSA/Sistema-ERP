@@ -1,0 +1,48 @@
+Sprint 1: Fundação, CI/CD e Arquitetura Multitenant
+Objetivo: Ter a aplicação rodando localmente, conectada ao banco, com o isolamento de dados configurado e os testes automatizados funcionando.
+Tarefas de Backend (Java/Spring):
+Configurar projeto base (Spring Boot, Java 21, dependências no pom.xml).
+Configurar o Docker Compose local com MySQL, Redis e RabbitMQ.
+Criar o script Flyway V1 para a tabela tenants.
+Configurar a arquitetura de Multitenancy (Filtro do Hibernate para injetar o tenant_id).
+Configurar os Testcontainers para a suíte de testes rodar junto com o build.
+Gitflow na prática: Crie branches como feature/setup-docker, feature/flyway-base. Faça o merge na develop ao final.
+
+Sprint 2: Segurança, Autenticação e RBAC
+Objetivo: Proteger a API. Ninguém entra sem token, e cada usuário só vê o que tem permissão para ver.
+Tarefas de Backend:
+Scripts Flyway para users, roles e permissions.
+Implementar o Spring Security com filtro para validação de JWT.
+Criar o endpoint de Login (geração do token com tenant_id embutido).
+Implementar o cache das permissões (RBAC) no Redis.
+Tarefas de Frontend (Next.js):
+Configurar o projeto Next.js (Tailwind, Axios/Fetch).
+Criar a tela de Login e a lógica de armazenamento seguro do JWT.
+
+Sprint 3: Cadastros Base (Master Data) e Integração Frontend
+Objetivo: Os primeiros CRUDs completos do sistema.
+Tarefas de Backend:
+Criar as entidades e APIs REST para Clientes, Fornecedores e Produtos.
+Implementar o conceito de Soft Delete (inativação em vez de exclusão).
+Tarefas de Frontend:
+Criar o layout base do painel (Sidebar, Header).
+Construir as telas de listagem (com paginação) e os formulários de criação/edição para Clientes e Produtos.
+
+Sprint 4: O Coração do ERP (Estoque, Compras e Vendas)
+Objetivo: Fazer a máquina girar. É a sprint mais complexa, focada em transações e consistência de dados.
+Tarefas de Backend:
+Criar as APIs de Vendas e Compras.
+Implementar a lógica transacional (@Transactional): Uma venda deve registrar a saída na tabela inventory_movements e atualizar o saldo do produto. Se um falhar, tudo faz rollback.
+Tarefas de Frontend:
+Criar a tela de "Nova Venda" (busca de cliente, adição de múltiplos itens, cálculo de totais).
+Criar a visualização do extrato de movimentação de estoque.
+
+Sprint 5: Financeiro, Auditoria e Dashboards
+Objetivo: Fechamento de ciclo, mensageria e visão gerencial.
+Tarefas de Backend:
+Gatilhos na API: Quando uma Venda for concluída, gerar automaticamente uma "Conta a Receber" no módulo Financeiro.
+Implementar o módulo de Auditoria: Configurar o RabbitMQ para escutar eventos de criação/edição/deleção e salvar no banco de forma assíncrona.
+Criar endpoints agregadores para o Dashboard (Faturamento mensal, top produtos vendidos).
+Tarefas de Frontend:
+Telas de listagem de Contas a Pagar/Receber.
+Página inicial (Dashboard) com gráficos consumindo os dados da API.
